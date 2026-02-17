@@ -1,30 +1,29 @@
-Here is your **UC5 README in clean `.md` format**, ready to paste directly into a Markdown file:
-
 ````md
-# UC5 – Palindrome Check Using Stack
+# UC6 – Palindrome Check Using Queue and Stack (Ignoring Case & Special Characters)
 
 ## 1. Running Procedure
 
-Follow these steps to run **UC5**:
+Follow these steps to run **UC6**:
 
 1. Ensure **Java JDK** is installed on your system.
-2. Save the file as `uc5.java`.
+2. Save the file as `uc6.java`.
 3. Open the terminal/command prompt in the project folder.
 4. Compile the program:
 
    ```bash
-   javac uc5.java
+   javac uc6.java
 ````
 
 5. Run the program:
 
    ```bash
-   java uc5
+   java uc6
    ```
 
 6. Enter a string when prompted.
 
-7. The program will display whether the entered string is a **Palindrome** or **Not a Palindrome** using a **Stack-based approach**.
+7. The program will display whether the entered string is a **Palindrome** or **Not a Palindrome**,
+   while **ignoring spaces, special characters, and letter case**.
 
 ---
 
@@ -32,25 +31,25 @@ Follow these steps to run **UC5**:
 
 **Start**
 → Take string input from user
-→ Push all characters into a **Stack**
-→ Pop characters one by one in reverse order
-→ Compare popped characters with original string
+→ Remove non-alphanumeric characters and convert to lowercase
+→ Insert characters into both **Queue (FIFO)** and **Stack (LIFO)**
+→ Compare characters removed from queue with characters popped from stack
 → Display result (Palindrome / Not Palindrome)
 → **End**
 
-This unit represents the **data-structure-based palindrome validation** of the application.
+This unit represents an **enhanced palindrome validation approach** using **multiple data structures**.
 
 ---
 
 ## 3. Objective
 
-The objectives of **UC5** are:
+The objectives of **UC6** are:
 
-* To implement palindrome checking using the **Stack data structure**.
-* To understand **Last-In-First-Out (LIFO)** behavior.
-* To compare **manual reversal vs. stack-based reversal**.
-* To strengthen **data structure and algorithm concepts in Java**.
-* To provide an alternative **efficient logical approach** for palindrome detection.
+* To perform **case-insensitive palindrome checking**.
+* To **ignore spaces and special characters** in the input.
+* To demonstrate the combined use of **Queue and Stack data structures**.
+* To strengthen understanding of **FIFO vs LIFO behavior**.
+* To implement a **more realistic and user-friendly palindrome checker**.
 
 ---
 
@@ -59,92 +58,99 @@ The objectives of **UC5** are:
 This use case demonstrates the following Java concepts:
 
 * **Scanner class** for user input
+* **Regular expressions (`replaceAll`)** for string preprocessing
+* **String normalization (`toLowerCase`)**
+* **Queue interface with `LinkedList` implementation**
 * **Stack data structure (`java.util.Stack`)**
-* **Push and Pop operations**
-* **Character comparison logic**
-* **Boolean flag control**
-* **Conditional statements (`if-else`)**
-* **Memory/resource handling with `scanner.close()`**
+* **Character iteration using enhanced `for` loop**
+* **While loop and conditional comparison**
+* **Boolean flag control logic**
+* **Resource management with `scanner.close()`**
 
 ---
 
-## 5. Working of UC5 (Use Case 5 – Stack-Based Palindrome Validation)
+## 5. Working of UC6 (Use Case 6 – Advanced Palindrome Validation)
 
-### UC5 Description
+### UC6 Description
 
-This use case checks whether a string is a **palindrome** using a **Stack**, which naturally reverses the order of characters due to its **LIFO** property.
+This use case checks whether a string is a **palindrome** after:
+
+* Removing **special characters and spaces**
+* Converting all letters to **lowercase**
+
+It then compares characters using both **Queue** and **Stack** to validate palindrome behavior.
 
 ### Steps Performed
 
-1. Program execution begins from the `main()` method.
-2. A **Scanner object** reads the user input string.
-3. A **Stack of characters** is created.
-4. The program:
+1. Program execution begins in the `main()` method.
+2. User input is taken using a **Scanner**.
+3. The input string is **processed**:
 
-   * Pushes each character of the string into the stack.
-   * Pops characters one by one to obtain the **reverse order**.
-5. Each popped character is compared with the corresponding character in the original string.
+   * Non-alphanumeric characters are removed.
+   * All letters are converted to lowercase.
+4. Each processed character is inserted into:
+
+   * A **Queue** (front-to-rear order).
+   * A **Stack** (reverse order due to LIFO).
+5. The program repeatedly:
+
+   * Removes a character from the **Queue**.
+   * Pops a character from the **Stack**.
+   * Compares both characters.
 6. If any mismatch occurs:
 
-   * The boolean flag `isPalindrome` becomes **false**.
-   * The loop stops immediately.
-7. Based on the flag value:
+   * The palindrome flag becomes **false** and loop stops.
+7. Final result is displayed:
 
-   * **True → Palindrome message displayed**.
-   * **False → Not Palindrome message displayed**.
-8. The scanner resource is closed and the program ends.
+   * **True → “The string is a palindrome.”**
+   * **False → “The string is not a palindrome.”**
+8. Scanner resource is closed and program ends.
 
 ### Outcome
 
-The user receives a **correct palindrome result** using a **data-structure-oriented approach**, demonstrating practical use of **Stacks in algorithm design**.
+The user receives a **robust and realistic palindrome validation**,
+demonstrating **string preprocessing + Queue & Stack data-structure usage** in Java.
 
 ---
 
-## Source Code (UC5)
+## Source Code (UC6)
 
 ```java
-import java.util.Scanner;
-import java.util.Stack;
+import java.util.*;
 
-public class uc5 {
+public class uc6 {
 
     public static void main(String[] args) {
-
         Scanner scanner = new Scanner(System.in);
-
         System.out.print("Enter a string: ");
         String input = scanner.nextLine();
 
-        // Create Stack
+        String processed = input.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
+
+        Queue<Character> queue = new LinkedList<>();
         Stack<Character> stack = new Stack<>();
 
-        // Push characters into stack
-        for (int i = 0; i < input.length(); i++) {
-            stack.push(input.charAt(i));
+        for (char ch : processed.toCharArray()) {
+            queue.add(ch);
+            stack.push(ch);
         }
 
         boolean isPalindrome = true;
 
-        // Pop characters and compare
-        for (int i = 0; i < input.length(); i++) {
-
-            char poppedChar = stack.pop();
-
-            if (input.charAt(i) != poppedChar) {
+        while (!queue.isEmpty()) {
+            if (!queue.remove().equals(stack.pop())) {
                 isPalindrome = false;
                 break;
             }
         }
 
-        // Print result
         if (isPalindrome) {
-            System.out.println("The string \"" + input + "\" is a Palindrome ✅");
+            System.out.println("The string is a palindrome.");
         } else {
-            System.out.println("The string \"" + input + "\" is NOT a Palindrome ❌");
+            System.out.println("The string is not a palindrome.");
         }
 
         scanner.close();
     }
 }
-
-
+```

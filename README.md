@@ -1,3 +1,5 @@
+Here is your **clean, correctly formatted Markdown** that you can **directly paste into a `.md` file**:
+
 ````md
 # UC2 – Palindrome Checking Logic
 
@@ -9,6 +11,7 @@ Follow these steps to run **UC2**:
 2. Save the file as `uc2.java`.
 3. Open the terminal/command prompt in the project folder.
 4. Compile the program:
+
    ```bash
    javac uc2.java
 ````
@@ -18,7 +21,9 @@ Follow these steps to run **UC2**:
    ```bash
    java uc2
    ```
+
 6. Enter a string when prompted.
+
 7. The program will display whether the entered string is a **Palindrome** or **Not a Palindrome**.
 
 ---
@@ -70,21 +75,27 @@ This use case performs the **main functionality** of the Palindrome Checker App 
 ### Steps Performed
 
 1. The program starts execution from the `main()` method.
+
 2. A **Scanner object** is created to read user input.
+
 3. The user enters a **string value**.
+
 4. The program:
 
-    * Iterates through the string **from last character to first**.
-    * Builds a **reversed string**.
+   * Iterates through the string **from last character to first**.
+   * Builds a **reversed string**.
+
 5. The original string is compared with the reversed string using:
 
    ```java
    word.equals(reversed)
    ```
+
 6. Based on comparison:
 
-    * If equal → Display **Palindrome message**.
-    * If not equal → Display **Not Palindrome message**.
+   * If equal → Display **Palindrome message**.
+   * If not equal → Display **Not Palindrome message**.
+
 7. The scanner resource is **closed**, and the program ends.
 
 ### Outcome
@@ -122,7 +133,4 @@ public class uc2 {
         scanner.close();
     }
 }
-```
-
-```
 ```

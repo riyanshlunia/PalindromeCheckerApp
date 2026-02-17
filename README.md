@@ -1,30 +1,30 @@
-Here is your **clean, correctly formatted Markdown** that you can **directly paste into a `.md` file**:
+Here is your **UC5 README in clean `.md` format**, ready to paste directly into a Markdown file:
 
 ````md
-# UC2 – Palindrome Checking Logic
+# UC5 – Palindrome Check Using Stack
 
 ## 1. Running Procedure
 
-Follow these steps to run **UC2**:
+Follow these steps to run **UC5**:
 
 1. Ensure **Java JDK** is installed on your system.
-2. Save the file as `uc2.java`.
+2. Save the file as `uc5.java`.
 3. Open the terminal/command prompt in the project folder.
 4. Compile the program:
 
    ```bash
-   javac uc2.java
+   javac uc5.java
 ````
 
 5. Run the program:
 
    ```bash
-   java uc2
+   java uc5
    ```
 
 6. Enter a string when prompted.
 
-7. The program will display whether the entered string is a **Palindrome** or **Not a Palindrome**.
+7. The program will display whether the entered string is a **Palindrome** or **Not a Palindrome** using a **Stack-based approach**.
 
 ---
 
@@ -32,105 +32,119 @@ Follow these steps to run **UC2**:
 
 **Start**
 → Take string input from user
-→ Reverse the entered string using a loop
-→ Compare original string with reversed string
+→ Push all characters into a **Stack**
+→ Pop characters one by one in reverse order
+→ Compare popped characters with original string
 → Display result (Palindrome / Not Palindrome)
 → **End**
 
-This unit represents the **core palindrome validation logic** of the application.
+This unit represents the **data-structure-based palindrome validation** of the application.
 
 ---
 
 ## 3. Objective
 
-The objectives of **UC2** are:
+The objectives of **UC5** are:
 
-* To accept **user input** from the console.
-* To implement **string reversal logic using a loop**.
-* To determine whether a string is a **palindrome**.
-* To display a **clear result message** to the user.
-* To demonstrate **basic algorithmic thinking in Java**.
+* To implement palindrome checking using the **Stack data structure**.
+* To understand **Last-In-First-Out (LIFO)** behavior.
+* To compare **manual reversal vs. stack-based reversal**.
+* To strengthen **data structure and algorithm concepts in Java**.
+* To provide an alternative **efficient logical approach** for palindrome detection.
 
 ---
 
 ## 4. Topics Covered
 
-This use case includes the following Java concepts:
+This use case demonstrates the following Java concepts:
 
 * **Scanner class** for user input
-* **String manipulation**
-* **For loop** for reversing characters
+* **Stack data structure (`java.util.Stack`)**
+* **Push and Pop operations**
+* **Character comparison logic**
+* **Boolean flag control**
 * **Conditional statements (`if-else`)**
-* **String comparison using `.equals()`**
-* **Memory handling with `scanner.close()`**
+* **Memory/resource handling with `scanner.close()`**
 
 ---
 
-## 5. Working of UC2 (Use Case 2 – Palindrome Validation)
+## 5. Working of UC5 (Use Case 5 – Stack-Based Palindrome Validation)
 
-### UC2 Description
+### UC5 Description
 
-This use case performs the **main functionality** of the Palindrome Checker App by verifying whether the entered string reads the same **forward and backward**.
+This use case checks whether a string is a **palindrome** using a **Stack**, which naturally reverses the order of characters due to its **LIFO** property.
 
 ### Steps Performed
 
-1. The program starts execution from the `main()` method.
-
-2. A **Scanner object** is created to read user input.
-
-3. The user enters a **string value**.
-
+1. Program execution begins from the `main()` method.
+2. A **Scanner object** reads the user input string.
+3. A **Stack of characters** is created.
 4. The program:
 
-   * Iterates through the string **from last character to first**.
-   * Builds a **reversed string**.
+   * Pushes each character of the string into the stack.
+   * Pops characters one by one to obtain the **reverse order**.
+5. Each popped character is compared with the corresponding character in the original string.
+6. If any mismatch occurs:
 
-5. The original string is compared with the reversed string using:
+   * The boolean flag `isPalindrome` becomes **false**.
+   * The loop stops immediately.
+7. Based on the flag value:
 
-   ```java
-   word.equals(reversed)
-   ```
-
-6. Based on comparison:
-
-   * If equal → Display **Palindrome message**.
-   * If not equal → Display **Not Palindrome message**.
-
-7. The scanner resource is **closed**, and the program ends.
+   * **True → Palindrome message displayed**.
+   * **False → Not Palindrome message displayed**.
+8. The scanner resource is closed and the program ends.
 
 ### Outcome
 
-The user receives an **accurate palindrome check result**, confirming the **core functionality** of the Palindrome Checker Application.
+The user receives a **correct palindrome result** using a **data-structure-oriented approach**, demonstrating practical use of **Stacks in algorithm design**.
 
 ---
 
-## Source Code (UC2)
+## Source Code (UC5)
 
 ```java
 import java.util.Scanner;
+import java.util.Stack;
 
-public class uc2 {
+public class uc5 {
 
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
 
         System.out.print("Enter a string: ");
-        String word = scanner.nextLine();
+        String input = scanner.nextLine();
 
-        String reversed = "";
+        // Create Stack
+        Stack<Character> stack = new Stack<>();
 
-        for (int i = word.length() - 1; i >= 0; i--) {
-            reversed = reversed + word.charAt(i);
+        // Push characters into stack
+        for (int i = 0; i < input.length(); i++) {
+            stack.push(input.charAt(i));
         }
 
-        if (word.equals(reversed)) {
-            System.out.println("The string \"" + word + "\" is a Palindrome.");
+        boolean isPalindrome = true;
+
+        // Pop characters and compare
+        for (int i = 0; i < input.length(); i++) {
+
+            char poppedChar = stack.pop();
+
+            if (input.charAt(i) != poppedChar) {
+                isPalindrome = false;
+                break;
+            }
+        }
+
+        // Print result
+        if (isPalindrome) {
+            System.out.println("The string \"" + input + "\" is a Palindrome ✅");
         } else {
-            System.out.println("The string \"" + word + "\" is NOT a Palindrome.");
+            System.out.println("The string \"" + input + "\" is NOT a Palindrome ❌");
         }
 
         scanner.close();
     }
 }
-```
+
+

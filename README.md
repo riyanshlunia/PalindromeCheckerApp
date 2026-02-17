@@ -1,75 +1,128 @@
-# PalindromeCheckerApp
+````md
+# UC2 – Palindrome Checking Logic
 
 ## 1. Running Procedure
 
-Follow these steps to run the application:
+Follow these steps to run **UC2**:
 
-1. Install **Java JDK** on your system.
-2. Save the source file as `uc1.java`.
-3. Open the terminal/command prompt in the file location.
+1. Ensure **Java JDK** is installed on your system.
+2. Save the file as `uc2.java`.
+3. Open the terminal/command prompt in the project folder.
 4. Compile the program:
    ```bash
-   javac uc1.java
-Run the program:
+   javac uc2.java
+````
 
-java uc1
-The welcome screen and application details will be displayed successfully.
+5. Run the program:
 
-2. Flow of Program
-   The execution flow of the current module (UC1 – Application Startup) is:
+   ```bash
+   java uc2
+   ```
+6. Enter a string when prompted.
+7. The program will display whether the entered string is a **Palindrome** or **Not a Palindrome**.
 
-Start
-→ Display welcome banner
-→ Show application details (name, version, author)
-→ Confirm successful startup message
-→ End
+---
 
-This unit represents the initialization phase of the Palindrome Checker application.
+## 2. Flow of Program
 
-3. Objective
-   The objectives of this program are:
+**Start**
+→ Take string input from user
+→ Reverse the entered string using a loop
+→ Compare original string with reversed string
+→ Display result (Palindrome / Not Palindrome)
+→ **End**
 
-To initialize the Palindrome Checker Application.
+This unit represents the **core palindrome validation logic** of the application.
 
-To display basic application information to the user.
+---
 
-To verify that the program starts successfully without errors.
+## 3. Objective
 
-To act as the first use case (UC1) in the overall project structure.
+The objectives of **UC2** are:
 
-4. Topics Covered
-   This program demonstrates the following Java concepts:
+* To accept **user input** from the console.
+* To implement **string reversal logic using a loop**.
+* To determine whether a string is a **palindrome**.
+* To display a **clear result message** to the user.
+* To demonstrate **basic algorithmic thinking in Java**.
 
-Basic Java program structure
+---
 
-Class and main() method
+## 4. Topics Covered
 
-Console output using System.out.println()
+This use case includes the following Java concepts:
 
-Program execution flow
+* **Scanner class** for user input
+* **String manipulation**
+* **For loop** for reversing characters
+* **Conditional statements (`if-else`)**
+* **String comparison using `.equals()`**
+* **Memory handling with `scanner.close()`**
 
-Simple console-based user interface
+---
 
-5. Working of UC1 (Use Case 1 – Application Startup)
-   UC1 Description
-   This use case handles the startup behavior of the Palindrome Checker application.
+## 5. Working of UC2 (Use Case 2 – Palindrome Validation)
 
-Steps Performed
-Program execution begins from the main() method.
+### UC2 Description
 
-A formatted welcome banner is printed.
+This use case performs the **main functionality** of the Palindrome Checker App by verifying whether the entered string reads the same **forward and backward**.
 
-Application metadata is displayed:
+### Steps Performed
 
-Application Name
+1. The program starts execution from the `main()` method.
+2. A **Scanner object** is created to read user input.
+3. The user enters a **string value**.
+4. The program:
 
-Version
+    * Iterates through the string **from last character to first**.
+    * Builds a **reversed string**.
+5. The original string is compared with the reversed string using:
 
-Author
+   ```java
+   word.equals(reversed)
+   ```
+6. Based on comparison:
 
-A confirmation message shows that the application started successfully.
+    * If equal → Display **Palindrome message**.
+    * If not equal → Display **Not Palindrome message**.
+7. The scanner resource is **closed**, and the program ends.
 
-Control returns to the system, completing UC1.
+### Outcome
 
-Outcome
-The user sees a clear startup screen, confirming that the Palindrome Checker App is ready for further functionality in upcoming use cases.
+The user receives an **accurate palindrome check result**, confirming the **core functionality** of the Palindrome Checker Application.
+
+---
+
+## Source Code (UC2)
+
+```java
+import java.util.Scanner;
+
+public class uc2 {
+
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter a string: ");
+        String word = scanner.nextLine();
+
+        String reversed = "";
+
+        for (int i = word.length() - 1; i >= 0; i--) {
+            reversed = reversed + word.charAt(i);
+        }
+
+        if (word.equals(reversed)) {
+            System.out.println("The string \"" + word + "\" is a Palindrome.");
+        } else {
+            System.out.println("The string \"" + word + "\" is NOT a Palindrome.");
+        }
+
+        scanner.close();
+    }
+}
+```
+
+```
+```

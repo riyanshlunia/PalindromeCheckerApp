@@ -1,1 +1,1 @@
-# palindromeCheckerApp
+# PalindromeCheckerApp

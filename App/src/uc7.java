@@ -1,33 +1,44 @@
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.Scanner;
 
 public class uc7 {
 
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("Enter a string: ");
-        String input = scanner.nextLine();
+    public static boolean isPalindrome(String input) {
 
-        String processed = input.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
+        // Normalize string (remove non-alphanumeric and convert to lowercase)
+        String cleaned = input.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
 
         Deque<Character> deque = new ArrayDeque<>();
 
-        for (char ch : processed.toCharArray()) {
+        // Insert characters into deque
+        for (char ch : cleaned.toCharArray()) {
             deque.addLast(ch);
         }
 
-        boolean isPalindrome = true;
-
+        // Compare front and rear
         while (deque.size() > 1) {
-            if (!deque.removeFirst().equals(deque.removeLast())) {
-                isPalindrome = false;
-                break;
+            char front = deque.removeFirst();
+            char rear = deque.removeLast();
+
+            if (front != rear) {
+                return false;
             }
         }
 
-        if (isPalindrome) {
-            System.out.println("The string is a palindrome.");
+        return true;
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Enter a string to check palindrome:");
+        String input = scanner.nextLine();
+
+        if (isPalindrome(input)) {
+            System.out.println("The given string is a Palindrome.");
         } else {
-            System.out.println("The string is not a palindrome.");
+            System.out.println("The given string is NOT a Palindrome.");
         }
 
         scanner.close();

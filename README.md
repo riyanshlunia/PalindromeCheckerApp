@@ -1,55 +1,55 @@
-````md
-# UC6 – Palindrome Check Using Queue and Stack (Ignoring Case & Special Characters)
+# UC7 – Palindrome Check Using Deque (Optimized Front & Rear Comparison)
 
 ## 1. Running Procedure
 
-Follow these steps to run **UC6**:
+Follow these steps to run **UC7**:
 
 1. Ensure **Java JDK** is installed on your system.
-2. Save the file as `uc6.java`.
+2. Save the file as `uc7.java`.
 3. Open the terminal/command prompt in the project folder.
 4. Compile the program:
 
    ```bash
-   javac uc6.java
-````
+   javac uc7.java
+   ```
 
 5. Run the program:
 
    ```bash
-   java uc6
+   java uc7
    ```
 
 6. Enter a string when prompted.
 
-7. The program will display whether the entered string is a **Palindrome** or **Not a Palindrome**,
+7. The program will display whether the entered string is a **Palindrome** or **Not a Palindrome**,  
    while **ignoring spaces, special characters, and letter case**.
 
 ---
 
 ## 2. Flow of Program
 
-**Start**
-→ Take string input from user
-→ Remove non-alphanumeric characters and convert to lowercase
-→ Insert characters into both **Queue (FIFO)** and **Stack (LIFO)**
-→ Compare characters removed from queue with characters popped from stack
-→ Display result (Palindrome / Not Palindrome)
+**Start**  
+→ Take string input from user  
+→ Remove non-alphanumeric characters and convert to lowercase  
+→ Insert characters into **Deque (Double Ended Queue)**  
+→ Remove and compare first & last characters  
+→ Repeat until deque size ≤ 1  
+→ Display result (Palindrome / Not Palindrome)  
 → **End**
 
-This unit represents an **enhanced palindrome validation approach** using **multiple data structures**.
+This unit represents an **optimized palindrome validation approach** using a **single data structure (Deque)**.
 
 ---
 
 ## 3. Objective
 
-The objectives of **UC6** are:
+The objectives of **UC7** are:
 
 * To perform **case-insensitive palindrome checking**.
 * To **ignore spaces and special characters** in the input.
-* To demonstrate the combined use of **Queue and Stack data structures**.
-* To strengthen understanding of **FIFO vs LIFO behavior**.
-* To implement a **more realistic and user-friendly palindrome checker**.
+* To demonstrate the use of the **Deque data structure**.
+* To understand **front and rear operations** in a double-ended queue.
+* To implement a **more optimized solution** without using multiple data structures.
 
 ---
 
@@ -60,91 +60,92 @@ This use case demonstrates the following Java concepts:
 * **Scanner class** for user input
 * **Regular expressions (`replaceAll`)** for string preprocessing
 * **String normalization (`toLowerCase`)**
-* **Queue interface with `LinkedList` implementation**
-* **Stack data structure (`java.util.Stack`)**
-* **Character iteration using enhanced `for` loop**
-* **While loop and conditional comparison**
-* **Boolean flag control logic**
+* **Deque interface**
+* **ArrayDeque implementation**
+* **Insertion using `addLast()`**
+* **Removal using `removeFirst()` and `removeLast()`**
+* **While loop with size-based condition**
+* **Boolean return logic**
 * **Resource management with `scanner.close()`**
 
 ---
 
-## 5. Working of UC6 (Use Case 6 – Advanced Palindrome Validation)
+## 5. Working of UC7 (Use Case 7 – Deque-Based Optimized Validation)
 
-### UC6 Description
+### UC7 Description
 
 This use case checks whether a string is a **palindrome** after:
 
 * Removing **special characters and spaces**
 * Converting all letters to **lowercase**
 
-It then compares characters using both **Queue** and **Stack** to validate palindrome behavior.
+It uses a **Deque** to compare characters from both ends directly,  
+eliminating the need for separate Queue and Stack structures.
 
 ### Steps Performed
 
 1. Program execution begins in the `main()` method.
 2. User input is taken using a **Scanner**.
 3. The input string is **processed**:
-
    * Non-alphanumeric characters are removed.
    * All letters are converted to lowercase.
-4. Each processed character is inserted into:
-
-   * A **Queue** (front-to-rear order).
-   * A **Stack** (reverse order due to LIFO).
+4. Each processed character is inserted into a **Deque** using `addLast()`.
 5. The program repeatedly:
-
-   * Removes a character from the **Queue**.
-   * Pops a character from the **Stack**.
+   * Removes a character from the **front** using `removeFirst()`.
+   * Removes a character from the **rear** using `removeLast()`.
    * Compares both characters.
 6. If any mismatch occurs:
-
-   * The palindrome flag becomes **false** and loop stops.
-7. Final result is displayed:
-
-   * **True → “The string is a palindrome.”**
-   * **False → “The string is not a palindrome.”**
+   * The palindrome condition fails immediately.
+7. If all comparisons match:
+   * The string is confirmed as a palindrome.
 8. Scanner resource is closed and program ends.
 
 ### Outcome
 
-The user receives a **robust and realistic palindrome validation**,
-demonstrating **string preprocessing + Queue & Stack data-structure usage** in Java.
+The user receives a **highly efficient palindrome validation**,  
+demonstrating **string preprocessing + Deque-based data structure usage** in Java.
+
+This approach is considered more optimized than UC6 because:
+
+* It uses only **one data structure**
+* It avoids redundant storage
+* It directly compares front and rear elements
 
 ---
 
-## Source Code (UC6)
+## Source Code (UC7)
 
 ```java
 import java.util.*;
 
-public class uc6 {
+public class uc7 {
+
+    public static boolean isPalindrome(String input) {
+
+        String processed = input.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
+
+        Deque<Character> deque = new ArrayDeque<>();
+
+        for (char ch : processed.toCharArray()) {
+            deque.addLast(ch);
+        }
+
+        while (deque.size() > 1) {
+            if (deque.removeFirst() != deque.removeLast()) {
+                return false;
+            }
+        }
+
+        return true;
+    }
 
     public static void main(String[] args) {
+
         Scanner scanner = new Scanner(System.in);
         System.out.print("Enter a string: ");
         String input = scanner.nextLine();
 
-        String processed = input.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
-
-        Queue<Character> queue = new LinkedList<>();
-        Stack<Character> stack = new Stack<>();
-
-        for (char ch : processed.toCharArray()) {
-            queue.add(ch);
-            stack.push(ch);
-        }
-
-        boolean isPalindrome = true;
-
-        while (!queue.isEmpty()) {
-            if (!queue.remove().equals(stack.pop())) {
-                isPalindrome = false;
-                break;
-            }
-        }
-
-        if (isPalindrome) {
+        if (isPalindrome(input)) {
             System.out.println("The string is a palindrome.");
         } else {
             System.out.println("The string is not a palindrome.");

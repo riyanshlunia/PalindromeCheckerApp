@@ -1,52 +1,54 @@
-# UC8 – Palindrome Check Using Singly Linked List (Half Reversal Technique)
+# UC9 – Palindrome Check Using Recursion (Call Stack Technique)
 
 ## 1. Running Procedure
 
-Follow these steps to run **UC8**:
+Follow these steps to run **UC9**:
 
 1. Ensure **Java JDK** is installed on your system.
-2. Save the file as `uc8.java`.
+2. Save the file as `uc9.java`.
 3. Open the terminal/command prompt in the project folder.
 4. Compile the program:
 
    ```bash
-   javac uc8.java
+   javac uc9.java
    ```
 
 5. Run the program:
 
    ```bash
-   java uc8
+   java uc9
    ```
 
-6. The program will display whether the given string is a **Palindrome** or **Not a Palindrome** using a linked list approach.
+6. Enter a string when prompted.
+
+7. The program will display whether the entered string is a **Palindrome** or **Not a Palindrome** using recursion.
 
 ---
 
 ## 2. Flow of Program
 
 **Start**  
-→ Take string input  
-→ Convert characters into a **Singly Linked List**  
-→ Find middle using Fast & Slow pointers  
-→ Reverse second half of the linked list  
-→ Compare first half and reversed second half  
+→ Take string input from user  
+→ Call recursive function with start and end indices  
+→ Compare characters at start and end positions  
+→ Move indices inward using recursive calls  
+→ Base condition terminates recursion  
 → Display result (Palindrome / Not Palindrome)  
 → **End**
 
-This unit represents a palindrome validation approach using a **dynamic data structure (Singly Linked List)**.
+This unit represents palindrome validation using a **recursive approach** supported by the **call stack**.
 
 ---
 
 ## 3. Objective
 
-The objectives of **UC8** are:
+The objectives of **UC9** are:
 
-* To implement palindrome checking using a **Singly Linked List**.
-* To understand **node creation and traversal**.
-* To apply the **Fast and Slow Pointer technique**.
-* To perform **in-place linked list reversal**.
-* To implement an efficient solution using **O(1) extra space**.
+* To implement palindrome checking using **recursion**.
+* To understand the concept of a **base condition**.
+* To learn how recursive calls divide problems into smaller subproblems.
+* To understand how the **call stack** manages recursive execution.
+* To develop logical problem-solving using recursive techniques.
 
 ---
 
@@ -54,140 +56,85 @@ The objectives of **UC8** are:
 
 This use case demonstrates the following Java concepts:
 
-* **Custom Node class**
-* **Singly Linked List implementation**
-* **Node insertion and traversal**
-* **Fast and Slow Pointer algorithm**
-* **Linked list reversal**
-* **Character comparison logic**
-* **While loop traversal**
-* **Boolean return logic**
-* **Efficient memory usage**
+* **Recursion**
+* Recursive method calls
+* Base condition handling
+* String character comparison
+* Call Stack behavior
+* Method parameters and return values
+* Conditional statements
+* Boolean return logic
 
 ---
 
-## 5. Working of UC8 (Use Case 8 – Linked List Based Validation)
+## 5. Working of UC9 (Use Case 9 – Recursive Validation)
 
-### UC8 Description
+### UC9 Description
 
-This use case checks whether a string is a **palindrome** by converting the input string into a **Singly Linked List** and comparing both halves after reversing the second half of the list.
+This use case checks whether a string is a **palindrome** using recursion.  
+The recursive function compares characters from the beginning and end of the string and continues inward until a base condition is reached.
 
 ### Steps Performed
 
 1. Program execution begins in the `main()` method.
-2. The input string is converted into a linked list where each character becomes a node.
-3. Two pointers are initialized:
-   * Slow pointer moves one node at a time.
-   * Fast pointer moves two nodes at a time.
-4. When traversal completes, the slow pointer reaches the middle of the list.
-5. The second half of the linked list is reversed using in-place reversal.
-6. Nodes from the first half and reversed second half are compared sequentially.
+2. User input is taken using a **Scanner**.
+3. A recursive method is called with:
+   * Start index (0)
+   * End index (length − 1)
+4. The recursive function compares characters at both indices.
+5. If characters match:
+   * The function calls itself with updated indices.
+6. Base condition occurs when:
+   * Start index becomes greater than or equal to end index.
 7. If any mismatch occurs:
-   * The palindrome condition fails immediately.
-8. If all characters match:
+   * The recursion stops and returns false.
+8. If recursion completes successfully:
    * The string is confirmed as a palindrome.
-9. Program ends after displaying the result.
+9. Scanner resource is closed and program ends.
 
 ### Outcome
 
-The user receives an efficient palindrome validation demonstrating **linked list manipulation**, **pointer techniques**, and **optimized comparison logic** in Java.
+The user receives palindrome validation using a **recursive algorithm**, demonstrating how problems can be solved by repeatedly breaking them into smaller subproblems managed by the **call stack**.
 
-This approach is efficient because:
+This approach highlights:
 
-* It uses only **constant extra memory**
-* It performs comparison in **linear time**
-* It avoids creating additional data structures
+* Logical problem decomposition
+* Efficient recursive thinking
+* Automatic memory handling through the call stack
 
 ---
 
-## Source Code (UC8)
+## Source Code (UC9)
 
 ```java
-class Node {
-    char data;
-    Node next;
+import java.util.*;
 
-    Node(char data) {
-        this.data = data;
-        this.next = null;
-    }
-}
+public class uc9 {
 
-public class uc8 {
+    public static boolean isPalindrome(String str, int start, int end) {
 
-    Node head;
-
-    void insert(char c) {
-        Node newNode = new Node(c);
-
-        if (head == null) {
-            head = newNode;
-            return;
-        }
-
-        Node temp = head;
-        while (temp.next != null)
-            temp = temp.next;
-
-        temp.next = newNode;
-    }
-
-    Node reverse(Node node) {
-        Node prev = null;
-        Node current = node;
-        Node next;
-
-        while (current != null) {
-            next = current.next;
-            current.next = prev;
-            prev = current;
-            current = next;
-        }
-        return prev;
-    }
-
-    boolean isPalindrome() {
-
-        if (head == null || head.next == null)
+        if (start >= end)
             return true;
 
-        Node slow = head;
-        Node fast = head;
+        if (str.charAt(start) != str.charAt(end))
+            return false;
 
-        while (fast != null && fast.next != null) {
-            slow = slow.next;
-            fast = fast.next.next;
-        }
-
-        Node secondHalf = reverse(slow);
-        Node firstHalf = head;
-
-        while (secondHalf != null) {
-            if (firstHalf.data != secondHalf.data)
-                return false;
-
-            firstHalf = firstHalf.next;
-            secondHalf = secondHalf.next;
-        }
-
-        return true;
+        return isPalindrome(str, start + 1, end - 1);
     }
 
     public static void main(String[] args) {
 
-        String input = "madam";
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter a string: ");
+        String input = scanner.nextLine();
 
-        uc8 list = new uc8();
-
-        for (char c : input.toCharArray()) {
-            list.insert(c);
-        }
-
-        if (list.isPalindrome()) {
-            System.out.println("Palindrome");
+        if (isPalindrome(input, 0, input.length() - 1)) {
+            System.out.println("The string is a palindrome.");
         } else {
-            System.out.println("Not Palindrome");
+            System.out.println("The string is not a palindrome.");
         }
+
+        scanner.close();
     }
 }
 ```

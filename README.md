@@ -1,55 +1,55 @@
-# UC11 – Object-Oriented Palindrome Service (Encapsulation-Based Design)
+# UC12 – Strategy Pattern for Palindrome Algorithms (Dynamic Algorithm Selection)
 
 ## 1. Running Procedure
 
-Follow these steps to run **UC11**:
+Follow these steps to run **UC12**:
 
 1. Ensure **Java JDK** is installed on your system.
-2. Save the file as `uc11.java`.
+2. Save the file as `uc12.java`.
 3. Open the terminal/command prompt in the project folder.
 4. Compile the program:
 
    ```bash
-   javac uc11.java
+   javac uc12.java
    ```
 
 5. Run the program:
 
    ```bash
-   java uc11
+   java uc12
    ```
 
-6. Enter a string when prompted.
+6. Enter a string and select the palindrome strategy when prompted.
 
-7. The program will display whether the entered string is a **Palindrome** or **Not a Palindrome** using an object-oriented design.
+7. The program will dynamically choose a palindrome algorithm and display whether the entered string is a **Palindrome** or **Not a Palindrome**.
 
 ---
 
 ## 2. Flow of Program
 
 **Start**  
-→ Create `PalindromeChecker` class  
-→ Accept string input from user  
-→ Call `checkPalindrome()` method  
-→ Process string internally  
-→ Compare characters using internal data structure  
-→ Return result to main method  
+→ Define `PalindromeStrategy` interface  
+→ Implement multiple strategies (StackStrategy, DequeStrategy)  
+→ Take user input  
+→ Select strategy at runtime  
+→ Inject chosen strategy into checker class  
+→ Execute palindrome check using selected algorithm  
 → Display result (Palindrome / Not Palindrome)  
 → **End**
 
-This unit represents palindrome validation using an **Object-Oriented Programming (OOP)** approach.
+This unit represents palindrome validation using the **Strategy Design Pattern**.
 
 ---
 
 ## 3. Objective
 
-The objectives of **UC11** are:
+The objectives of **UC12** are:
 
-* To encapsulate palindrome logic inside a dedicated class.
-* To apply the **Encapsulation** principle of OOP.
-* To follow the **Single Responsibility Principle**.
-* To separate business logic from program execution.
-* To design reusable and maintainable code.
+* To dynamically select palindrome algorithms at runtime.
+* To understand the **Strategy Design Pattern**.
+* To apply **interfaces and polymorphism** in Java.
+* To separate algorithm implementation from execution logic.
+* To design flexible and extensible software architecture.
 
 ---
 
@@ -57,94 +57,147 @@ The objectives of **UC11** are:
 
 This use case demonstrates the following Java concepts:
 
-* **Classes and Objects**
-* **Encapsulation**
-* Method abstraction
-* Object interaction
-* Stack/Array internal processing
-* String handling
-* Boolean return logic
-* Clean code organization
+* **Interfaces**
+* **Polymorphism**
+* Strategy Design Pattern
+* Runtime dependency injection
+* Class abstraction
+* Multiple algorithm implementations
+* Stack and Deque data structures
+* Object-oriented design principles
 
 ---
 
-## 5. Working of UC11 (Use Case 11 – Object-Oriented Palindrome Service)
+## 5. Working of UC12 (Use Case 12 – Strategy Pattern Based Validation)
 
-### UC11 Description
+### UC12 Description
 
-This use case checks whether a string is a **palindrome** by encapsulating all validation logic inside a dedicated `PalindromeChecker` class.  
-The main program interacts only through a public method, improving modularity and code reuse.
+This use case checks whether a string is a **palindrome** using different algorithms that can be selected dynamically at runtime.  
+Each algorithm is implemented as a separate strategy class that follows a common interface.
 
 ### Steps Performed
 
-1. Program execution begins in the `main()` method.
-2. User input is taken using a **Scanner**.
-3. An object of `PalindromeChecker` class is created.
-4. The `checkPalindrome()` method is called with the input string.
-5. The method internally processes the string using an array or stack logic.
-6. Characters are compared from both ends.
-7. If any mismatch occurs:
-   * The method returns false.
-8. If all characters match:
-   * The method returns true.
-9. The result is displayed to the user and program ends.
+1. A `PalindromeStrategy` interface defines a common method `checkPalindrome()`.
+2. Multiple strategy classes implement this interface:
+   * `StackStrategy`
+   * `DequeStrategy`
+3. User input is taken using a **Scanner**.
+4. The user selects which strategy to use.
+5. The selected strategy object is injected into a checker class.
+6. The checker executes the palindrome validation using the chosen algorithm.
+7. The result is returned and displayed.
+8. Program execution ends.
 
 ### Outcome
 
-The user receives palindrome validation implemented using **object-oriented design principles**, demonstrating clean architecture and reusable service-based logic.
+The user receives palindrome validation through a flexible architecture that allows algorithms to be added or replaced without modifying existing code.
 
-This approach improves:
+This approach provides:
 
-* Code modularity
-* Maintainability
-* Reusability
-* Separation of concerns
+* High extensibility
+* Better maintainability
+* Runtime algorithm flexibility
+* Strong adherence to OOP design principles
 
 ---
 
-## Source Code (UC11)
+## Source Code (UC12)
 
 ```java
 import java.util.*;
 
-class PalindromeChecker {
-
-   public boolean checkPalindrome(String input) {
-
-      String processed = input.replaceAll("\\s+", "").toLowerCase();
-
-      int start = 0;
-      int end = processed.length() - 1;
-
-      while (start < end) {
-         if (processed.charAt(start) != processed.charAt(end)) {
-            return false;
-         }
-         start++;
-         end--;
-      }
-
-      return true;
-   }
+// Strategy Interface
+interface PalindromeStrategy {
+    boolean checkPalindrome(String input);
 }
 
-public class uc11 {
+// Stack Strategy
+class StackStrategy implements PalindromeStrategy {
 
-   public static void main(String[] args) {
+    public boolean checkPalindrome(String input) {
 
-      Scanner scanner = new Scanner(System.in);
-      System.out.print("Enter a string: ");
-      String input = scanner.nextLine();
+        Stack<Character> stack = new Stack<>();
 
-      PalindromeChecker checker = new PalindromeChecker();
+        for (char c : input.toCharArray()) {
+            stack.push(c);
+        }
 
-      if (checker.checkPalindrome(input)) {
-         System.out.println("The string is a palindrome.");
-      } else {
-         System.out.println("The string is not a palindrome.");
-      }
+        for (char c : input.toCharArray()) {
+            if (c != stack.pop())
+                return false;
+        }
 
-      scanner.close();
-   }
+        return true;
+    }
+}
+
+// Deque Strategy
+class DequeStrategy implements PalindromeStrategy {
+
+    public boolean checkPalindrome(String input) {
+
+        Deque<Character> deque = new ArrayDeque<>();
+
+        for (char c : input.toCharArray()) {
+            deque.addLast(c);
+        }
+
+        while (deque.size() > 1) {
+            if (deque.removeFirst() != deque.removeLast())
+                return false;
+        }
+
+        return true;
+    }
+}
+
+// Context Class
+class PalindromeChecker {
+
+    private PalindromeStrategy strategy;
+
+    public PalindromeChecker(PalindromeStrategy strategy) {
+        this.strategy = strategy;
+    }
+
+    public boolean execute(String input) {
+        return strategy.checkPalindrome(input);
+    }
+}
+
+// Main Class
+public class uc12 {
+
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter a string: ");
+        String input = scanner.nextLine();
+
+        System.out.println("Choose Strategy:");
+        System.out.println("1. Stack Strategy");
+        System.out.println("2. Deque Strategy");
+
+        int choice = scanner.nextInt();
+
+        PalindromeStrategy strategy;
+
+        if (choice == 1) {
+            strategy = new StackStrategy();
+        } else {
+            strategy = new DequeStrategy();
+        }
+
+        PalindromeChecker checker = new PalindromeChecker(strategy);
+
+        if (checker.execute(input)) {
+            System.out.println("The string is a palindrome.");
+        } else {
+            System.out.println("The string is not a palindrome.");
+        }
+
+        scanner.close();
+    }
 }
 ```
